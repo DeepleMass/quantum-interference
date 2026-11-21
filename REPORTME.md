@@ -63,7 +63,7 @@ comes, and replace the row with a link once the report exists.
 their final API signatures, documentation, and placeholder bodies (`TODO(Mx)` markers,
 default return values). The packages `qhsp` and `qae` exist as stubs. CI is green:
 Rust smoke tests (unit + integration) pass, Python smoke tests pass. The detailed test
-cases from SPEC sections 7.1–7.4 are recorded as test plans (`TODO` comments in the test
+cases from SPEC sections `7.1`–`7.4` are recorded as test plans (`TODO` comments in the test
 files) and are implemented milestone by milestone — by design, the scaffold ships green
 with smoke tests only.
 
@@ -95,33 +95,33 @@ python scripts/run_period_finding.py --n 15 --a 7 --shots 1024 --seed 42
 
 ## Architecture rationale
 
-- **Why a state vector:** an n-qubit state is a vector of 2^n complex amplitudes; the
-  2^n growth is course material, not an optimization target (anything beyond ~24 qubits
-  is out of scope, SPEC section 1).
-- **Why a Rust core:** the simulator is the object of study — gates, QFT, and measurement
+- **Why a state vector:** an $n$-qubit state is a vector of $2^n$ complex amplitudes; the
+  $2^n$ growth is course material, not an optimization target (anything beyond $~24$ qubits
+  is out of scope, SPEC section `1`).
+- **Why a Rust core:** the simulator is the object of study — gates, `QFT`, and measurement
   should be readable and owned in one place, with no runtime dependencies beyond
-  num-complex, thiserror, and rand/rand_chacha. Python orchestrates experiments and
+  `num-complex`, `thiserror`, and `rand/rand_chacha`. `Python` orchestrates experiments and
   classical post-processing.
-- **Why Qiskit conventions:** little-endian qubit indexing (qubit 0 = least significant
-  bit of the basis index) with big-endian bitstring display, so Phase 2 (Qiskit
-  migration) and the Qiskit cross-validation work without semantic breaks.
+- **Why `Qiskit` conventions:** `little-endian` qubit indexing (qubit `0` = least significant
+  bit of the basis index) with `big-endian` bitstring display, so Phase 2 (`Qiskit`
+  migration) and the `Qiskit` cross-validation work without semantic breaks.
 - **Why one joint state vector** for input + output register (not two): entanglement
   between the registers is exactly what Shor exploits — course material (SPEC section 5).
-- **Ownership decision:** `amplitudes()` is exposed to Python as a read-only NumPy array
-  (the WRITEABLE flag is cleared); no Python-side state mutation, ownership stays in the
-  Rust core (SPEC section 11). The single `unsafe` block in the binding crate exists
-  only because rust-numpy 0.22 has no safe setter for that flag.
+- **Ownership decision:** `amplitudes()` is exposed to `Python` as a read-only `NumPy` array
+  (the `WRITEABLE` flag is cleared); no Python-side state mutation, ownership stays in the
+  `Rust` core (SPEC section `11`). The single `unsafe` block in the binding crate exists
+  only because `rust-numpy` `0.22` has no safe setter for that flag.
 - **Seed discipline:** every stochastic path takes its seed from the `Simulator` handle,
-  never from a global RNG (SPEC section 11) — runs are reproducible via the documented
+  never from a global `RNG` (SPEC section `11`) — runs are reproducible via the documented
   seed configuration.
 
 ## Naming and layout conventions
 
-- Rust: edition 2021, no panics in the public API — everything through
+- Rust: edition `2021`, no panics in the public API — everything through
   `Result<T, QSimError>`; unitarity and norm checks are test-time assertions, not runtime
   checks.
-- Python: >= 3.10, fully type-hinted, strict ruff (google docstring convention),
-  pytest with a `slow` marker for the Qiskit cross-validation.
+- Python: `>= 3.10`, fully `type-hinted`, strict `ruff` (`google` docstring convention),
+  pytest with a `slow` marker for the `Qiskit` cross-validation.
 - Layout: `crates/qsim-core` (Rust core), `packages/qsim` (pyo3 bindings + Python
   orchestration, maturin mixed layout with `python-source = "src"`), `packages/qhsp` and
   `packages/qae` (Phase 2/3 stubs), `scripts/` (one experiment script per phase),
@@ -129,23 +129,23 @@ python scripts/run_period_finding.py --n 15 --a 7 --shots 1024 --seed 42
   `docs/progress/` (committed deep-dive reports, indexed above).
 - Placeholder convention in this scaffold: quantum semantics are `TODO(Mx)` functions
   returning default values; trivial accessors and formatting helpers are provided.
-- Reading pointers: the milestone tables in the SPECs carry a Reading column. N&C citations refer to Nielsen & Chuang, *Quantum Computation and Quantum Information* (10th anniversary edition), cited by section and print page; papers are cited as in the README references section.
+- Reading pointers: the milestone tables in the SPECs carry a Reading column. `N&C` citations refer to Nielsen & Chuang, *Quantum Computation and Quantum Information* (10th anniversary edition), cited by section and print page; papers are cited as in the README references section.
 
 ## Reports
 
 `scripts/run_period_finding.py` writes one markdown report per experiment to
-`docs/reports/<N>_<a>_<timestamp>.md` with configuration (qubits, Q, seed, shots), the
-measurement histogram, reconstructed r candidates, success rate, and an interpretation.
+`docs/reports/<N>_<a>_<timestamp>.md` with configuration (`qubits`, `Q`, `seed`, `shots`), the
+measurement histogram, reconstructed $r$ candidates, success rate, and an interpretation.
 Reports are committed when generated by hand; large raw histograms go to CI workflow
-artifacts instead. CI summarizes the acceptance criteria of SPEC 7.2 in the job summary
+artifacts instead. CI summarizes the acceptance criteria of `SPEC 7.2` in the job summary
 once M5 is implemented.
 
 ## CI
 
-`.github/workflows/ci.yml`: `rust-checks` (fmt, clippy -D warnings, cargo test
---release) → `python-checks` (ruff, maturin develop, pytest without the slow marker,
-Qiskit pinned to a fixed minor version; `needs: rust-checks`) → `build` (maturin sdist +
-wheel for linux-x86_64, uploaded as artifact). Triggers: pushes and PRs to main.
+`.github/workflows/ci.yml`: `rust-checks` (`fmt`, `clippy -D warnings`, `cargo test
+--release`) → `python-checks` (`ruff`, `maturin develop`, `pytest` without the `slow` marker,
+`Qiskit` pinned to a fixed minor version; `needs: rust-checks`) → `build` (`maturin` sdist +
+wheel for `linux-x86_64`, uploaded as artifact). Triggers: pushes and PRs to `main`.
 
 ![CI](https://github.com/DeepleMass/quantum-interference/actions/workflows/ci.yml/badge.svg)
 

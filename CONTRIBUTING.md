@@ -20,7 +20,7 @@ Thanks for taking an interest. This repository has a specific didactic purpose, 
 ## Corrections: what we look for
 
 - **Specificity.** Name the file and section. Quote the passage in question.
-- **Sources.** If you correct physics or math, cite the source. N&C citations use section and print page of the 10th anniversary edition; papers are cited as in the README references section.
+- **Sources.** If you correct physics or math, cite the source. `N&C` citations use section and print page of the 10th anniversary edition; papers are cited as in the README references section.
 - **Tests before claims.** If you believe a test is wrong, show what it fails to check and propose the corrected assertion. If you add a test, keep it in the style of the existing suite.
 - **One concern per PR.** Small, reviewable, and complete on its own.
 
@@ -29,8 +29,8 @@ Thanks for taking an interest. This repository has a specific didactic purpose, 
 - Repository language is English: code, comments, docs, commits.
 - Conventional Commits (`docs:`, `fix:`, `test:`, ...).
 - Documentation changes go through the learn branch, like everything else.
-- Rust: edition 2021, `cargo fmt` and `cargo clippy -D warnings` clean.
-- Python: 3.10+, fully type-hinted, strict ruff.
+- Rust: edition `2021`, `cargo fmt` and `cargo clippy -D warnings` clean.
+- Python: `3.10+`, fully `type-hinted`, strict `ruff`.
 - CI must be green before merge. No exceptions.
 
 ## Where to ask
