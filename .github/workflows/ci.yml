@@ -40,7 +40,7 @@ jobs:
           fi
           if [ "$actual" != "$expected" ]; then
             echo "::error::badge mismatch: REPORTME.md points at $actual, but this workflow runs in ${{ github.repository }} (expected $expected)"
-            echo "In a fork, point the badge at your fork — see the HTML comment above the badge in REPORTME.md, or run scripts/cli-proxy.sh --fix locally."
+            echo "In a fork, point the badge at your fork — see the HTML comment above the badge in REPORTME.md, or run scripts/ci-proxy.sh --fix locally."
             exit 1
           fi
           echo "badge OK: $actual"

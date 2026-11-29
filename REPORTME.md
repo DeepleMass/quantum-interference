@@ -150,7 +150,7 @@ and `learn/**` — a documented deviation from SPEC-PHASE-1 §8 (see the comment
 workflow): in a solo fork `learn` is the working branch, and in course mode student PRs
 target `learn/<name>`, so without this CI would never run for learner work.
 
-Simulate the CI pipeline locally before pushing: `./scripts/cli-proxy.sh` (replicates
+Simulate the CI pipeline locally before pushing: `./scripts/ci-proxy.sh` (replicates
 rust-checks, python-checks, build stage by stage; its badge check mirrors the CI step
 below, and `--fix` rewrites the badge URL for your fork). The badge itself is enforced
 in CI: the first step of `rust-checks` fails the build if the badge URL does not point

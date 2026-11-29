@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# cli-proxy.sh — lokale Replikation der CI-Pipeline (.github/workflows/ci.yml).
-# Aufruf: ./scripts/cli-proxy.sh [--fix] [--badge-only [--fix]]
+# ci-proxy.sh — lokale Replikation der CI-Pipeline (.github/workflows/ci.yml).
+# Aufruf: ./scripts/ci-proxy.sh [--fix] [--badge-only [--fix]]
 #   (Repo-Root oder von anywhere; cd wird innen gesetzt)
 #   --badge-only  nur den Badge-Check ausführen (schnell, ohne Pipeline)
 #   --fix         Badge-URL in REPORTME.md automatisch auf origin zeigen lassen
@@ -15,32 +15,32 @@ check_badge() {
     local remote_url owner_repo expected actual
     remote_url="$(git remote get-url origin 2>/dev/null || true)"
     if [ -z "$remote_url" ]; then
-        echo "cli-proxy: kein origin-Remote gefunden — Badge-Check übersprungen"
+        echo "ci-proxy: kein origin-Remote gefunden — Badge-Check übersprungen"
         return 0
     fi
     # https- und ssh-Form auf owner/repo normalisieren
     owner_repo="$(printf '%s' "$remote_url" | sed -E -e 's/\.git$//' -e 's#^https://github\.com/##' -e 's#^git@github\.com:##')"
     case "$owner_repo" in
         */*) ;;
-        *) echo "cli-proxy: origin ist kein GitHub-Repo ($remote_url) — Badge-Check übersprungen"; return 0 ;;
+        *) echo "ci-proxy: origin ist kein GitHub-Repo ($remote_url) — Badge-Check übersprungen"; return 0 ;;
     esac
     expected="https://github.com/${owner_repo}/actions/workflows/ci.yml/badge.svg"
     actual="$(grep -oE '!\[CI\]\(https://github\.com/[^)]+/actions/workflows/ci\.yml/badge\.svg\)' REPORTME.md 2>/dev/null | head -1 | sed -E -e 's/^!\[CI\]\(//' -e 's/\)$//' || true)"
     if [ -z "$actual" ]; then
-        echo "cli-proxy: kein CI-Badge in REPORTME.md gefunden — Check übersprungen"
+        echo "ci-proxy: kein CI-Badge in REPORTME.md gefunden — Check übersprungen"
         return 0
     fi
     if [ "$actual" = "$expected" ]; then
-        echo "cli-proxy: Badge OK — REPORTME.md zeigt auf $actual"
+        echo "ci-proxy: Badge OK — REPORTME.md zeigt auf $actual"
         return 0
     fi
-    echo "cli-proxy: Badge MISMATCH — REPORTME.md zeigt auf $actual, origin ist aber $owner_repo"
-    echo "cli-proxy: erwartet: $expected"
+    echo "ci-proxy: Badge MISMATCH — REPORTME.md zeigt auf $actual, origin ist aber $owner_repo"
+    echo "ci-proxy: erwartet: $expected"
     if [ "${1:-}" = "--fix" ]; then
         sed -i.bak "s#${actual}#${expected}#g" REPORTME.md && rm -f REPORTME.md.bak
-        echo "cli-proxy: Badge-URL in REPORTME.md aktualisiert — auf dem Arbeits-Branch committen"
+        echo "ci-proxy: Badge-URL in REPORTME.md aktualisiert — auf dem Arbeits-Branch committen"
     else
-        echo "cli-proxy: 'scripts/cli-proxy.sh --fix' (bzw. '--badge-only --fix') passt das Badge automatisch an"
+        echo "ci-proxy: 'scripts/ci-proxy.sh --fix' (bzw. '--badge-only --fix') passt das Badge automatisch an"
     fi
     return 0
 }
@@ -49,14 +49,14 @@ case "${1:-}" in
     --badge-only) check_badge "${2:-}"; exit 0 ;;
     --fix)        check_badge --fix ;;
     "")           check_badge ;;
-    *) echo "usage: cli-proxy.sh [--fix] [--badge-only [--fix]]" >&2; exit 2 ;;
+    *) echo "usage: ci-proxy.sh [--fix] [--badge-only [--fix]]" >&2; exit 2 ;;
 esac
 
 # --- conda deaktivieren, falls aktiv (zsh startet per Default mit base) ---
 # No-op, wenn der User bereits deaktiviert hat. Grund: uv venv / maturin / pyo3
 # sollen nicht gegen das conda-Python bauen.
 if [ -n "${CONDA_PREFIX:-}" ] || [ -n "${CONDA_DEFAULT_ENV:-}" ]; then
-    echo "cli-proxy: conda aktiv (${CONDA_DEFAULT_ENV:-$CONDA_PREFIX}) -> deaktiviere"
+    echo "ci-proxy: conda aktiv (${CONDA_DEFAULT_ENV:-$CONDA_PREFIX}) -> deaktiviere"
     _conda_prefix="${CONDA_PREFIX:-}"
     _conda_exe="${CONDA_EXE:-$(command -v conda 2>/dev/null || true)}"
     if [ -n "$_conda_exe" ]; then
@@ -72,7 +72,7 @@ if [ -n "${CONDA_PREFIX:-}" ] || [ -n "${CONDA_DEFAULT_ENV:-}" ]; then
     fi
     unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_PROMPT_MODIFIER CONDA_SHLVL CONDA_EXE CONDA_PYTHON_EXE
     hash -r 2>/dev/null || true
-    echo "cli-proxy: conda deaktiviert; python3 -> $(command -v python3 || echo 'nicht gefunden')"
+    echo "ci-proxy: conda deaktiviert; python3 -> $(command -v python3 || echo 'nicht gefunden')"
     unset _conda_prefix _conda_exe
 fi
 
