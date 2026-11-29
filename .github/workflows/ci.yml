@@ -4,11 +4,17 @@
 # deselected in the fast path.
 name: CI
 
+# Deviation from SPEC-PHASE-1 §8 ("PRs and pushes to main"), documented here and in the
+# PR: the SPEC was written for upstream. In a solo fork the working branch is `learn`
+# (milestone PRs target it), and in course mode (COURSE.md) student PRs target
+# `learn/<name>` — so CI must trigger on learn and learn/** as well. For
+# pull_request the branch filter applies to the BASE branch, which is exactly what
+# we need. `learn/**` does not match `learn` itself, hence both entries.
 on:
   push:
-    branches: [main]
+    branches: [main, learn, "learn/**"]
   pull_request:
-    branches: [main]
+    branches: [main, learn, "learn/**"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
