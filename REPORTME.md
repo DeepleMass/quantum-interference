@@ -145,8 +145,18 @@ once M5 is implemented.
 `.github/workflows/ci.yml`: `rust-checks` (`fmt`, `clippy -D warnings`, `cargo test
 --release`) → `python-checks` (`ruff`, `maturin develop`, `pytest` without the `slow` marker,
 `Qiskit` pinned to a fixed minor version; `needs: rust-checks`) → `build` (`maturin` sdist +
-wheel for `linux-x86_64`, uploaded as artifact). Triggers: pushes and PRs to `main`.
+wheel for `linux-x86_64`, uploaded as artifact). Triggers: pushes and PRs to `main`, `learn`,
+and `learn/**` — a documented deviation from SPEC-PHASE-1 §8 (see the comment in the
+workflow): in a solo fork `learn` is the working branch, and in course mode student PRs
+target `learn/<name>`, so without this CI would never run for learner work.
 
+Simulate the CI pipeline locally before pushing: `./scripts/cli-proxy.sh` (replicates
+rust-checks, python-checks, build stage by stage).
+
+<!-- In a fork, point this badge at YOUR fork, e.g.
+     https://github.com/<owner>/<fork>/actions/workflows/ci.yml/badge.svg
+     Otherwise it shows the upstream status, not yours — the M1 acceptance
+     "badge in REPORTME" is only really met when the badge reflects your own CI. -->
 ![CI](https://github.com/DeepleMass/quantum-interference/actions/workflows/ci.yml/badge.svg)
 
 ## Release convention
