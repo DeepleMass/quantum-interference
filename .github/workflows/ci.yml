@@ -45,7 +45,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: create venv and install tooling (qiskit pinned to a fixed minor version)
         run: |
           uv venv .venv
@@ -71,7 +71,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: create venv and install maturin
         run: |
           uv venv .venv
