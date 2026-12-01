@@ -95,7 +95,7 @@ The following dialogue reproduces, in condensed form, the discussion that led to
 
 **Student:** So the quantum advantage arises when an algorithm costs exponential effort on a binary computer and polynomial effort on a quantum computer?
 
-**Professor:** Yes, with three refinements. First, the separation is relative: it holds against the best known classical algorithm — for facturing that is subexponential, the number field sieve; proven exponential classical hardness is not known. Second, not every speedup is of that kind: Grover's quadratic advantage is real and provable, but a longer key neutralizes it, whereas an exponential advantage breaks cryptographic assumptions for good. Third, the asymptotics refer to logical gates: fault tolerance adds a polynomial overhead in physical qubits and gates — hundreds to thousands of physical qubits per logical one — so the constants are enormous while the asymptotic picture stands.
+**Professor:** Yes, with three refinements. First, the separation is relative: it holds against the best known classical algorithm — for factoring that is subexponential, the number field sieve; proven exponential classical hardness is not known. Second, not every speedup is of that kind: Grover's quadratic advantage is real and provable, but a longer key neutralizes it, whereas an exponential advantage breaks cryptographic assumptions for good. Third, the asymptotics refer to logical gates: fault tolerance adds a polynomial overhead in physical qubits and gates — hundreds to thousands of physical qubits per logical one — so the constants are enormous while the asymptotic picture stands.
 
 **Student:** What concrete applications follow from all this?
 
